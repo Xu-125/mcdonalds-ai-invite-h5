@@ -1,0 +1,1160 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f1ea">
+  <meta name="description" content="12 月 28 日，上海麦当劳新梅广场店，豆包工作 × 麦当劳 AI 绝活大会邀请函。">
+  <title>放开吃，随便造｜12.28 AI 绝活大会</title>
+  <link rel="icon" type="image/png" href="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YzOebu2N4otjDfxcLRnc9NTQnae">
+  <link rel="apple-touch-icon" href="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YzOebu2N4otjDfxcLRnc9NTQnae">
+  <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+  <style>
+    :root {
+      --paper: #f6f1ea;
+      --paper-soft: #fffaf4;
+      --ink: #211815;
+      --muted: #766761;
+      --red: #c8102e;
+      --red-deep: #9f1024;
+      --gold: #b88746;
+      --line: rgba(49, 31, 24, .12);
+      --shadow: 0 28px 80px rgba(74, 31, 24, .16);
+      --soft-shadow: 0 16px 44px rgba(74, 31, 24, .09);
+      --sans: "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img, video { max-width: 100%; display: block; }
+    ::selection { background: rgba(200, 16, 46, .16); }
+    .container { width: min(1080px, calc(100% - 40px)); margin: 0 auto; }
+
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      border-bottom: 1px solid rgba(49, 31, 24, .08);
+      background: rgba(246, 241, 234, .78);
+      backdrop-filter: blur(20px);
+    }
+    .nav-inner {
+      width: min(1080px, calc(100% - 40px));
+      height: 64px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 900; letter-spacing: .02em; white-space: nowrap; }
+    .brand-m { width: 23px; height: 23px; object-fit: contain; flex: none; }
+    .nav-links { display: flex; align-items: center; gap: 26px; }
+    .nav-links a { font-size: 13px; font-weight: 700; color: #5e504b; transition: color .2s; }
+    .nav-links a:hover { color: var(--red); }
+    .nav-cta {
+      padding: 9px 15px !important;
+      border-radius: 999px;
+      color: #fff !important;
+      background: var(--ink);
+    }
+    @media (max-width: 720px) {
+      .nav-links a:not(.nav-cta) { display: none; }
+      .nav-inner { width: calc(100% - 32px); }
+    }
+
+    .hero {
+      position: relative;
+      padding: 132px 0 76px;
+      overflow: hidden;
+    }
+    .ambient { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(72px);
+      opacity: .34;
+      animation: orbDrift 16s ease-in-out infinite alternate;
+    }
+    .orb.red { width: 360px; height: 360px; right: -120px; top: 110px; background: rgba(200, 16, 46, .22); }
+    .orb.gold { width: 320px; height: 320px; left: -150px; bottom: -80px; background: rgba(214, 157, 78, .24); animation-delay: -6s; }
+    @keyframes orbDrift {
+      from { transform: translate3d(0, 0, 0) scale(1); }
+      to { transform: translate3d(-24px, 28px, 0) scale(1.08); }
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.04fr .96fr;
+      gap: 58px;
+      align-items: center;
+    }
+    .eyebrow {
+      margin: 0 0 18px;
+      color: var(--red);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: .22em;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(54px, 7.4vw, 92px);
+      line-height: .98;
+      letter-spacing: -.065em;
+      font-weight: 900;
+    }
+    .hero-sub {
+      max-width: 480px;
+      margin: 24px 0 0;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.85;
+    }
+    .hero-meta {
+      display: grid;
+      gap: 11px;
+      margin: 28px 0 0;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .meta-row { display: grid; grid-template-columns: 44px 1fr; gap: 12px; }
+    .meta-row span { color: #9b8b84; font-weight: 800; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 30px; }
+    .btn {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      padding: 0 21px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 900;
+      transition: transform .22s ease, box-shadow .22s ease, background .22s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { color: #fff; background: var(--red); box-shadow: 0 14px 30px rgba(200, 16, 46, .22); }
+    .btn-dark { color: #fff; background: var(--ink); }
+    .btn-ghost { border: 1px solid var(--line); background: rgba(255,255,255,.42); color: var(--ink); }
+    .member-note {
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+      max-width: 520px;
+      margin-top: 22px;
+      padding: 14px 16px;
+      border-left: 2px solid var(--red);
+      border-radius: 0 16px 16px 0;
+      background: rgba(200, 16, 46, .055);
+      color: #4f3430;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    .member-note i {
+      flex: none;
+      width: 7px;
+      height: 7px;
+      margin-top: 8px;
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 0 5px rgba(200,16,46,.10);
+    }
+
+    .hero-media {
+      position: relative;
+      width: min(440px, 100%);
+      justify-self: center;
+      animation: softFloat 7.5s ease-in-out infinite;
+    }
+    .hero-media::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 8% -10% -8%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(214, 143, 70, .30), transparent 68%);
+      filter: blur(34px);
+      animation: glowBreath 5.5s ease-in-out infinite;
+    }
+    .hero-media video {
+      width: 100%;
+      border: 1px solid rgba(255,255,255,.62);
+      border-radius: 32px;
+      box-shadow: var(--shadow);
+      background: #2a1410;
+    }
+    @keyframes softFloat {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(.2deg); }
+      50% { transform: translate3d(0, -12px, 0) rotate(-.25deg); }
+    }
+    @keyframes glowBreath {
+      0%, 100% { opacity: .62; transform: scale(.96); }
+      50% { opacity: 1; transform: scale(1.04); }
+    }
+    @media (max-width: 860px) {
+      .hero { padding: 112px 0 58px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 42px; }
+      .hero-copy { text-align: left; }
+      .hero-media { width: min(360px, 86vw); }
+    }
+
+    .section { padding: 82px 0; }
+    .section.alt { background: var(--paper-soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .section-head {
+      display: grid;
+      grid-template-columns: .82fr 1.18fr;
+      gap: 44px;
+      align-items: end;
+      margin-bottom: 30px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(32px, 4.4vw, 50px);
+      line-height: 1.08;
+      letter-spacing: -.055em;
+      font-weight: 900;
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.85;
+    }
+    @media (max-width: 760px) {
+      .section { padding: 62px 0; }
+      .section-head { grid-template-columns: 1fr; gap: 14px; }
+    }
+
+    .agenda-list { border-top: 1px solid var(--line); }
+    .agenda-row {
+      display: grid;
+      grid-template-columns: 158px 1fr;
+      gap: 26px;
+      padding: 23px 16px;
+      margin: 0 -16px;
+      border-bottom: 1px solid var(--line);
+      border-radius: 18px;
+      transition: background .25s ease, transform .25s ease;
+    }
+    .agenda-row:hover { background: rgba(255,255,255,.66); transform: translateX(3px); }
+    .agenda-time {
+      padding-top: 2px;
+      color: var(--red-deep);
+      font-size: 14px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .agenda-row h3 { margin: 0 0 7px; font-size: 18px; letter-spacing: -.015em; }
+    .agenda-row p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.78; }
+    .agenda-row.is-key {
+      background: linear-gradient(90deg, rgba(200,16,46,.075), rgba(200,16,46,.015));
+      border: 1px solid rgba(200,16,46,.10);
+      border-radius: 22px;
+      margin: 10px 0;
+    }
+    .agenda-row.is-key:hover { transform: none; background: linear-gradient(90deg, rgba(200,16,46,.095), rgba(200,16,46,.025)); }
+    @media (max-width: 640px) {
+      .agenda-row { grid-template-columns: 1fr; gap: 7px; padding: 20px 4px; margin: 0; }
+      .agenda-row:hover { transform: none; }
+    }
+
+    .support-grid {
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      gap: 58px;
+      align-items: center;
+    }
+    .support-list { margin-top: 28px; }
+    .support-item {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 18px;
+      padding: 20px 0;
+      border-top: 1px solid var(--line);
+    }
+    .support-item:last-child { border-bottom: 1px solid var(--line); }
+    .support-item b { color: var(--red-deep); font-size: 13px; font-weight: 900; }
+    .support-item p { margin: 0; font-size: 14px; line-height: 1.8; color: #574844; }
+    .gift-figure {
+      margin: 0;
+      justify-self: center;
+      width: min(390px, 100%);
+      padding: 10px;
+      border: 1px solid rgba(49,31,24,.10);
+      border-radius: 30px;
+      background: #fff;
+      box-shadow: var(--soft-shadow);
+      animation: softFloat 8.5s ease-in-out infinite;
+    }
+    .gift-figure img { width: 100%; border-radius: 22px; }
+    @media (max-width: 860px) {
+      .support-grid { grid-template-columns: 1fr; gap: 38px; }
+      .gift-figure { width: min(330px, 84vw); }
+      .support-item { grid-template-columns: 78px 1fr; gap: 14px; }
+    }
+
+    .notice-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 24px 28px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: rgba(255,255,255,.50);
+    }
+    .notice-strip p { margin: 0; color: #574844; font-size: 14px; line-height: 1.75; }
+    .notice-strip b { color: var(--ink); }
+    .notice-strip .btn { min-height: 44px; padding: 0 18px; flex: none; }
+    @media (max-width: 720px) {
+      .notice-strip { flex-direction: column; align-items: flex-start; padding: 22px; }
+    }
+
+    .final {
+      position: relative;
+      overflow: hidden;
+      color: #fff7ed;
+      background:
+        radial-gradient(circle at 82% 20%, rgba(255, 205, 126, .22), transparent 28rem),
+        radial-gradient(circle at 8% 82%, rgba(200, 16, 46, .24), transparent 30rem),
+        linear-gradient(135deg, #21100d 0%, #4c1414 54%, #8f1d28 100%);
+    }
+    .final-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.04fr .96fr;
+      gap: 52px;
+      align-items: center;
+      padding: 82px 0;
+    }
+    .final .eyebrow { color: #ffd98a; }
+    .final h2 {
+      margin: 0;
+      font-size: clamp(46px, 6.8vw, 82px);
+      line-height: 1.02;
+      letter-spacing: -.065em;
+      font-weight: 900;
+    }
+    .final p {
+      max-width: 500px;
+      margin: 22px 0 30px;
+      color: rgba(255,247,237,.78);
+      font-size: 16px;
+      line-height: 1.9;
+    }
+    .final-actions { display: flex; flex-wrap: wrap; gap: 11px; }
+    .final .btn-primary { background: #fff; color: var(--red-deep); box-shadow: 0 16px 36px rgba(0,0,0,.22); }
+    .final .btn-ghost { color: #fff; border-color: rgba(255,255,255,.28); background: rgba(255,255,255,.08); }
+    .hashtag { margin-top: 26px; color: #ffd98a; font-size: 14px; font-weight: 900; }
+    .final-media {
+      width: min(390px, 100%);
+      justify-self: center;
+      animation: softFloat 8s ease-in-out infinite;
+    }
+    .final-media::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 6% -12% -8%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 211, 137, .28), transparent 68%);
+      filter: blur(34px);
+    }
+    .final-media { position: relative; }
+    .final-media video {
+      width: 100%;
+      border: 1px solid rgba(255,232,184,.24);
+      border-radius: 34px;
+      box-shadow: 0 36px 90px rgba(25,4,6,.42);
+      background: #2a1410;
+    }
+    @media (max-width: 860px) {
+      .final-grid { grid-template-columns: 1fr; gap: 38px; padding: 64px 0; }
+      .final-media { width: min(330px, 84vw); }
+    }
+    .footnote {
+      padding: 24px 20px 34px;
+      text-align: center;
+      color: #9a8b84;
+      font-size: 12px;
+      line-height: 1.7;
+      background: var(--paper);
+    }
+
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity .7s ease, transform .7s cubic-bezier(.22,.8,.22,1); }
+    .reveal.in { opacity: 1; transform: none; }
+    .reveal[data-delay="1"] { transition-delay: .08s; }
+    .reveal[data-delay="2"] { transition-delay: .16s; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+    /* ===== 首页主视觉：与票根同一套夜色暖金 ===== */
+    .hero {
+      color: #fff7ed;
+      padding-bottom: 104px;
+      background:
+        radial-gradient(circle at 84% 18%, rgba(255, 205, 126, .20), transparent 28rem),
+        radial-gradient(circle at 6% 82%, rgba(214, 35, 55, .24), transparent 30rem),
+        linear-gradient(135deg, #2b0e0d 0%, #621620 56%, #9d2734 100%);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      z-index: 0;
+      height: clamp(82px, 11vw, 138px);
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(246, 241, 234, 0) 0%, rgba(246, 241, 234, .42) 54%, #f6f1ea 100%);
+    }
+    .hero .eyebrow { color: #ffd98a; }
+    .hero-title-art {
+      width: min(540px, 100%);
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 12px 26px rgba(30, 7, 2, .42));
+    }
+    .hero-sub { color: rgba(255, 247, 237, .76); }
+    .meta-row div { color: rgba(255, 247, 237, .9); }
+    .meta-row span { color: #e9c17a; }
+    .hero .btn-ghost {
+      color: #fff7ed;
+      border-color: rgba(255,255,255,.26);
+      background: rgba(255,255,255,.08);
+    }
+    .hero .btn-ghost:hover { background: rgba(255,255,255,.14); }
+    .hero .member-note {
+      background: rgba(255,255,255,.09);
+      border-left-color: #f0c36d;
+      color: rgba(255,247,237,.84);
+    }
+    .hero .member-note i { background: #f0c36d; box-shadow: 0 0 0 5px rgba(240,195,109,.13); }
+    .hero-media video {
+      border-color: rgba(255,226,170,.24);
+      box-shadow: 0 34px 90px rgba(20,4,3,.42);
+    }
+    @media (max-width: 860px) {
+      .hero { padding-bottom: 82px; }
+      .hero-grid { gap: 30px; }
+      .hero-media { order: -1; width: min(390px, 88vw); }
+      .hero-title-art { width: min(430px, 100%); }
+      .hero::after { height: 72px; }
+    }
+
+    /* ===== 撕票根开屏 ===== */
+    body.intro-open { overflow: hidden; }
+    .ticket-intro {
+      position: fixed; inset: 0; z-index: 100; display: grid; place-items: center;
+      padding: 20px; overflow-y: auto;
+      background:
+        radial-gradient(circle at 50% 22%, rgba(255,190,91,.20), transparent 18rem),
+        radial-gradient(circle at 84% 82%, rgba(200,16,46,.22), transparent 22rem),
+        linear-gradient(160deg,#160806 0%,#2b0f0a 54%,#51190f 100%);
+    }
+    .ticket {
+      position: relative; width: min(392px, 94vw); overflow: hidden; border-radius: 30px;
+      color: #fff7e8; background: #2a0f0a;
+      box-shadow: 0 34px 100px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.16);
+    }
+    .ticket-top { position: relative; height: min(50vh, 448px); overflow: hidden; background: #2a0f0a; }
+    .ticket-video { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; transform: scale(1.015); filter: saturate(1.04) contrast(1.015); }
+    .ticket-image-shade {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(180deg, rgba(24,8,5,.74) 0%, rgba(24,8,5,.18) 25%, transparent 43%, rgba(35,12,7,.34) 68%, #2a0f0a 100%),
+        radial-gradient(125% 92% at 58% 34%, transparent 42%, rgba(28,8,4,.38) 100%);
+    }
+    .ticket-brand {
+      position: absolute; top: 18px; left: 20px; right: 20px; z-index: 2;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      font-size: 12px; font-weight: 900; letter-spacing: .08em; color: rgba(255,244,229,.86);
+    }
+    .ticket-brand span { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+    .ticket-m { width: 18px; height: 18px; object-fit: contain; flex: none; filter: drop-shadow(0 2px 8px rgba(0,0,0,.35)); }
+    .ticket-title { position: absolute; left: 22px; right: 22px; top: 54px; z-index: 2; }
+    .ticket-title p { margin: 0 0 8px 2px; color: #f6cf83; font-size: 11px; font-weight: 700; letter-spacing: .22em; text-shadow: 0 2px 12px rgba(0,0,0,.55); }
+    .ticket-title-art {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 8px 18px rgba(45,12,3,.48));
+      transform: scale(1.025);
+      transform-origin: left center;
+    }
+    .ticket-seam { position: relative; height: 0; margin: 0 22px; border-top: 2px dashed rgba(255,224,160,.42); }
+    .ticket-seam::before, .ticket-seam::after {
+      content: ""; position: absolute; top: -12px; width: 22px; height: 22px; border-radius: 50%;
+      background: #2a0f0a; box-shadow: inset 0 2px 5px rgba(0,0,0,.38);
+    }
+    .ticket-seam::before { left: -33px; }
+    .ticket-seam::after { right: -33px; }
+    .ticket-bottom { padding: 22px 24px 24px; background: linear-gradient(145deg,#3a130d,#250c08); }
+    .ticket-info { display: grid; gap: 10px; margin-bottom: 18px; font-size: 13px; line-height: 1.55; color: rgba(255,244,229,.76); }
+    .ticket-info div { display: grid; grid-template-columns: 42px 1fr; gap: 10px; }
+    .ticket-info b { color: #ffd98a; font-size: 12px; }
+    .tear-btn {
+      width: 100%; min-height: 52px; border: 0; border-radius: 17px; cursor: pointer;
+      color: #3b1808; font-size: 16px; font-weight: 900;
+      background: linear-gradient(135deg,#ffe8b2,#e6b653 54%,#c98225);
+      box-shadow: 0 16px 34px rgba(224,154,54,.25), inset 0 1px 0 rgba(255,255,255,.72);
+    }
+    .ticket-hint { margin: 11px 0 0; text-align: center; color: rgba(255,244,229,.45); font-size: 12px; }
+    .ticket.tearing .ticket-top { animation: tearTicketTop .42s cubic-bezier(.72,0,.2,1) forwards; }
+    .ticket.tearing .ticket-bottom { animation: tearTicketBottom .42s cubic-bezier(.72,0,.2,1) forwards; }
+    .ticket-intro.leaving { animation: ticketOverlayOut .46s ease forwards; }
+    @keyframes tearTicketTop { 0% { transform: translateY(0) rotate(0); } 35% { transform: translateY(-7px) rotate(-.5deg); } 100% { transform: translateY(-108%) rotate(-2deg); opacity: .96; } }
+    @keyframes tearTicketBottom { 0% { transform: translateY(0) rotate(0); } 35% { transform: translateY(7px) rotate(.5deg); } 100% { transform: translateY(108%) rotate(1.8deg); opacity: .96; } }
+    @keyframes ticketOverlayOut { to { opacity: 0; visibility: hidden; } }
+
+    /* ===== 满屏尾页 ===== */
+    .final { min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; background: #21100d; }
+    .final-bg { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+    .final-shade { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg,rgba(18,6,4,.88) 0%,rgba(18,6,4,.54) 42%,rgba(18,6,4,.08) 72%), linear-gradient(0deg,rgba(18,6,4,.92) 0%,rgba(18,6,4,.18) 44%,rgba(18,6,4,.06) 100%); }
+    .final-grid { display: block; padding: 122px 0 8vh; }
+    .final-content { position: relative; z-index: 2; max-width: 620px; }
+    .final-media { display: none; }
+    @media (max-width: 860px) {
+      .final-bg { object-position: 58% center; }
+      .final-shade { background: linear-gradient(0deg,rgba(18,6,4,.94) 0%,rgba(18,6,4,.42) 48%,rgba(18,6,4,.10) 100%), linear-gradient(90deg,rgba(18,6,4,.30),transparent 70%); }
+      .final-grid { padding: 112px 0 42px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ticket.tearing .ticket-top, .ticket.tearing .ticket-bottom, .ticket-intro.leaving { animation-duration: .01ms; }
+    }
+
+    /* ===== 灵动微交互 ===== */
+    .ticket { animation: ticketFloat 6.2s ease-in-out infinite; will-change: transform; }
+    @keyframes ticketFloat {
+      0%, 100% { transform: translateY(0) rotate(-.25deg); }
+      50% { transform: translateY(-8px) rotate(.25deg); }
+    }
+    .ticket::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      background: linear-gradient(115deg, transparent 0 42%, rgba(255,244,214,.15) 49%, transparent 58%);
+      transform: translateX(-125%);
+      animation: ticketSheen 5.2s ease-in-out 1.2s infinite;
+    }
+    .ticket.tearing { animation: none; }
+    .ticket.tearing::after { display: none; }
+    .tear-btn { position: relative; overflow: hidden; animation: tearGlow 2.7s ease-in-out infinite; }
+    .tear-btn::after {
+      content: "→";
+      display: inline-block;
+      margin-left: 8px;
+      transition: transform .25s cubic-bezier(.22,.8,.22,1);
+    }
+    .tear-btn:hover::after { transform: translateX(5px); }
+    .btn { position: relative; overflow: hidden; }
+    .btn:active, .tear-btn:active { transform: scale(.97); }
+    .ripple {
+      position: absolute;
+      z-index: 0;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      pointer-events: none;
+      background: rgba(255,255,255,.42);
+      transform: translate(-50%, -50%) scale(0);
+      animation: rippleMove .68s ease-out forwards;
+    }
+    .tear-btn .ripple { background: rgba(122,66,12,.22); }
+    @keyframes ticketSheen {
+      0%, 58% { transform: translateX(-125%); }
+      78%, 100% { transform: translateX(125%); }
+    }
+    @keyframes tearGlow {
+      0%, 100% { box-shadow: 0 16px 34px rgba(224,154,54,.25), inset 0 1px 0 rgba(255,255,255,.72); }
+      50% { box-shadow: 0 20px 48px rgba(240,178,70,.43), inset 0 1px 0 rgba(255,255,255,.82); }
+    }
+    @keyframes rippleMove { to { transform: translate(-50%, -50%) scale(15); opacity: 0; } }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: radial-gradient(430px circle at var(--mx, 80%) var(--my, 18%), rgba(255,220,150,.13), transparent 64%);
+    }
+    body.entered .hero-grid { animation: heroEnter .78s cubic-bezier(.22,.8,.22,1) both; }
+    .hero-media video {
+      transform-style: preserve-3d;
+      transition: transform .22s ease-out, box-shadow .25s ease;
+      will-change: transform;
+    }
+    @keyframes heroEnter {
+      from { opacity: 0; transform: translateY(22px) scale(.992); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .stagger-item { opacity: 0; }
+    .stagger-item.in { animation: staggerIn .64s cubic-bezier(.22,.8,.22,1) backwards; }
+    @keyframes staggerIn {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .support-item, .notice-strip { transition: transform .28s cubic-bezier(.22,.8,.22,1), box-shadow .28s ease, background .28s ease; }
+    .support-item:hover {
+      transform: translateY(-2px);
+      background: rgba(255,255,255,.58);
+      box-shadow: 0 14px 34px rgba(74,31,24,.08);
+    }
+    .gift-figure { animation: giftFloat 7.6s ease-in-out infinite; }
+    @keyframes giftFloat {
+      0%, 100% { transform: translateY(0) rotate(-.4deg); }
+      50% { transform: translateY(-10px) rotate(.5deg); }
+    }
+    .hashtag { animation: hashtagPulse 3.4s ease-in-out infinite; }
+    @keyframes hashtagPulse {
+      0%, 100% { opacity: .82; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(-2px); }
+    }
+    @media (hover: none), (prefers-reduced-motion: reduce) {
+      .ticket, .tear-btn, .gift-figure, .hashtag { animation: none !important; }
+      .stagger-item { opacity: 1 !important; animation: none !important; }
+      .hero-media video, .gift-figure img { transform: none !important; }
+      .hero-spark, .btn-primary::before, .agenda-row.is-key::after, .gift-figure::after { display: none !important; }
+    }
+
+    /* ===== 加强可见流光与粒子 ===== */
+    .hero { background-size: 170% 170%; animation: heroGradientFlow 11s ease-in-out infinite alternate; }
+    @keyframes heroGradientFlow {
+      0% { background-position: 0% 42%; }
+      100% { background-position: 100% 58%; }
+    }
+    .hero-spark {
+      position: absolute;
+      width: var(--size, 4px);
+      height: var(--size, 4px);
+      left: var(--x);
+      top: var(--y);
+      border-radius: 50%;
+      background: #ffe2a0;
+      box-shadow: 0 0 10px rgba(255,214,137,.95), 0 0 22px rgba(255,177,74,.45);
+      opacity: 0;
+      animation: sparkRise var(--duration, 7s) linear infinite;
+      animation-delay: var(--delay, 0s);
+    }
+    @keyframes sparkRise {
+      0% { opacity: 0; transform: translate3d(0, 26px, 0) scale(.55); }
+      14% { opacity: .95; }
+      72% { opacity: .72; }
+      100% { opacity: 0; transform: translate3d(var(--dx, 24px), -150px, 0) scale(1.12); }
+    }
+    .btn-primary::before {
+      content: "";
+      position: absolute;
+      top: -20%;
+      bottom: -20%;
+      left: -70%;
+      width: 46%;
+      z-index: 0;
+      pointer-events: none;
+      background: linear-gradient(100deg, transparent, rgba(255,255,255,.46), transparent);
+      transform: skewX(-18deg);
+      animation: primaryShine 2.9s ease-in-out infinite;
+    }
+    .btn-primary > * { position: relative; z-index: 1; }
+    @keyframes primaryShine {
+      0%, 52% { left: -70%; }
+      100% { left: 135%; }
+    }
+    .hero-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      border-radius: 32px;
+      pointer-events: none;
+      background: linear-gradient(112deg, transparent 28%, rgba(255,236,184,.24) 46%, rgba(255,255,255,.10) 52%, transparent 68%);
+      transform: translateX(-128%);
+      animation: heroVideoSheen 3.8s ease-in-out .4s infinite;
+    }
+    @keyframes heroVideoSheen {
+      0%, 46% { transform: translateX(-128%); }
+      78%, 100% { transform: translateX(128%); }
+    }
+    .agenda-row { cursor: pointer; }
+    .agenda-row:active { transform: scale(.992); }
+    .agenda-row.is-key { overflow: hidden; }
+    .agenda-row.is-key > * { position: relative; z-index: 1; }
+    .agenda-row.is-key::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: linear-gradient(108deg, transparent 18%, rgba(255,224,158,.24) 46%, rgba(255,255,255,.12) 52%, transparent 76%);
+      transform: translateX(-125%);
+      animation: cardShine 3.4s ease-in-out .6s infinite;
+    }
+    @keyframes cardShine {
+      0%, 54% { transform: translateX(-125%); }
+      86%, 100% { transform: translateX(125%); }
+    }
+    .gift-figure { overflow: hidden; border-radius: 22px; }
+    .gift-figure::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(110deg, transparent 24%, rgba(255,255,255,.22) 47%, transparent 66%);
+      transform: translateX(-120%);
+      animation: cardShine 4.6s ease-in-out 1.1s infinite;
+    }
+    .gift-figure img { transition: transform .24s ease-out; will-change: transform; }
+    .member-note i { animation: dotPulse 2.2s ease-in-out infinite; }
+    @keyframes dotPulse {
+      0%, 100% { box-shadow: 0 0 0 5px rgba(240,195,109,.13); }
+      50% { box-shadow: 0 0 0 9px rgba(240,195,109,.04); }
+    }
+    .ticket::after {
+      width: 58%;
+      background: linear-gradient(115deg, transparent 0 34%, rgba(255,246,220,.24) 49%, transparent 64%);
+      animation: ticketSheenStrong 3.1s ease-in-out .35s infinite;
+    }
+    @keyframes ticketSheenStrong {
+      0%, 42% { transform: translateX(-145%); }
+      78%, 100% { transform: translateX(145%); }
+    }
+
+    /* ===== 降低等待感与滑动金色闪光 ===== */
+    .hero { animation: none; }
+    body.entered .hero-grid { animation-duration: .34s; }
+    .reveal, .stagger-item { opacity: 1 !important; transform: none !important; }
+    .stagger-item.in { animation: none !important; }
+    .swipe-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 130;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .swipe-spark {
+      position: absolute;
+      width: var(--size, 5px);
+      height: var(--size, 5px);
+      border-radius: 50%;
+      background: #ffe3a1;
+      box-shadow: 0 0 8px rgba(255,218,143,.95), 0 0 18px rgba(255,178,74,.55);
+      transform: translate(-50%, -50%);
+      animation: swipeSparkFly .62s ease-out forwards;
+    }
+    .swipe-spark.star {
+      border-radius: 2px;
+      background: linear-gradient(135deg, #fff7d7, #f4bd55);
+    }
+    @keyframes swipeSparkFly {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(.35); }
+      18% { opacity: 1; }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, -24px))) scale(.08);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .swipe-layer { display: none; }
+    }
+  </style>
+</head>
+<body class="intro-open">
+  <div class="ticket-intro" id="ticketIntro">
+    <article class="ticket" id="ticket">
+      <div class="ticket-top">
+        <video class="ticket-video" autoplay muted loop playsinline preload="auto" poster="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/EgPqbS5QgozRBcxvK9fcBVCznvf">
+          <source src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Mc8RbpzD4ov3dUxN9LscFdaTndb" type="video/mp4">
+        </video>
+        <div class="ticket-image-shade"></div>
+        <div class="ticket-brand"><span><img class="ticket-m" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YzOebu2N4otjDfxcLRnc9NTQnae" alt="麦当劳 M">AI 绝活大会入场券</span><span>12.28</span></div>
+      </div>
+      <div class="ticket-seam" aria-hidden="true"></div>
+      <div class="ticket-bottom">
+        <div class="ticket-info">
+          <div><b>时间</b><span>12 月 28 日 14:00–20:00</span></div>
+          <div><b>地点</b><span>浦东南路 999 号麦当劳新梅广场店 2 楼</span></div>
+        </div>
+        <button class="tear-btn" id="tearBtn" type="button">撕开入场券</button>
+      </div>
+    </article>
+  </div>
+
+  <nav class="nav" aria-label="页面导航">
+    <div class="nav-inner">
+      <a class="brand" href="#top"><img class="brand-m" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YzOebu2N4otjDfxcLRnc9NTQnae" alt="麦当劳 M">麦当劳 × 豆包工作</a>
+      <div class="nav-links">
+        <a href="#agenda">议程</a>
+        <a href="#support">嘉宾支持</a>
+        <a class="nav-cta" href="https://bytedance.larkoffice.com/docx/WdNLdl5S1oFCqkxG0BzcKbyMntd" target="_blank" rel="noreferrer">完整指南</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top">
+    <header class="hero">
+      <div class="ambient" aria-hidden="true">
+        <span class="orb red"></span>
+        <span class="orb gold"></span>
+      </div>
+      <div class="container hero-grid">
+        <div class="hero-copy reveal in">
+          <p class="eyebrow">12.28 · 上海新梅广场店</p>
+          <img class="hero-title-art" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XmQhbjQO6oe0WbxNTpHcWgkfnCc" alt="放开吃，随便造！">
+          <p class="hero-sub">豆包工作 × 麦当劳 AI 绝活大会。带上电脑和一个还没做完的想法，来现场组队、创作、展示。</p>
+
+          <div class="hero-meta">
+            <div class="meta-row"><span>时间</span><div>12 月 28 日（周一）14:00–20:00</div></div>
+            <div class="meta-row"><span>地点</span><div>上海市浦东新区浦东南路 999 号，麦当劳新梅广场店 2 楼</div></div>
+            <div class="meta-row"><span>必带</span><div>电脑、充电器或充电宝，动手环节全程使用</div></div>
+          </div>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://bytedance.larkoffice.com/docx/WdNLdl5S1oFCqkxG0BzcKbyMntd" target="_blank" rel="noreferrer">查看完整指南</a>
+            <a class="btn btn-ghost" href="https://www.amap.com/search?query=%E9%BA%A6%E5%BD%93%E5%8A%B3%EF%BC%88%E6%B5%A6%E4%B8%9C%E5%8D%97%E8%B7%AF%E6%96%B0%E6%A2%85%E5%B9%BF%E5%9C%BA%E9%A4%90%E5%8E%85%EF%BC%89&city=310100" target="_blank" rel="noreferrer">地图导航</a>
+          </div>
+
+          <div class="member-note">
+            <i aria-hidden="true"></i>
+            <div>创作环节统一使用豆包工作，<b>我们会为大家申请会员</b>，现场也有同学支持。</div>
+          </div>
+        </div>
+
+        <div class="hero-media reveal in" data-delay="1">
+          <video muted loop playsinline preload="metadata" poster="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XhFHb4ajgogveTxPIWFcIKAkn5d" aria-label="豆姐在麦当劳门店前递出炸鸡腿，发丝被微风轻轻吹动">
+            <source src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Uw5pbobSHoz5W3xRm20cEeJ9nUb" type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </header>
+
+    <section class="section" id="agenda">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>当天议程</h2>
+          <p>从灵感分享、开放麦到 100 分钟动手创作，最后直接上台展示。现场安排两次短休息。</p>
+        </div>
+
+        <div class="agenda-list reveal">
+          <div class="agenda-row">
+            <time class="agenda-time">14:00–14:50</time>
+            <div><h3>开场与自我介绍</h3><p>讲清玩法，大家先认识彼此。</p></div>
+          </div>
+          <div class="agenda-row">
+            <time class="agenda-time">14:50–15:30</time>
+            <div><h3>产品与实践分享</h3><p>小李、甲木、刘聪、袋鼠帝和现场同学分享豆包工作实践。</p></div>
+          </div>
+          <div class="agenda-row">
+            <time class="agenda-time">15:30–16:30</time>
+            <div><h3>鸡腿麦克风 · 开放麦</h3><p>最多 6 位同学，分享还没做完但值得一试的想法。</p></div>
+          </div>
+          <div class="agenda-row is-key">
+            <time class="agenda-time">16:40–18:20</time>
+            <div><h3>开造时间 · 100 分钟创作</h3><p>自由组队，创作环节统一使用豆包工作，我们会为大家申请会员；遇到问题现场有同学支持。</p></div>
+          </div>
+          <div class="agenda-row">
+            <time class="agenda-time">18:30–19:20</time>
+            <div><h3>加鸡腿时间 · 展示投票</h3><p>10 组 × 5 分钟展示，现场投票。</p></div>
+          </div>
+          <div class="agenda-row">
+            <time class="agenda-time">19:20–20:00</time>
+            <div><h3>颁奖与总结</h3><p>公布结果、颁发奖品，最后合影收尾。</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="support">
+      <div class="container support-grid">
+        <div class="reveal">
+          <div class="section-head" style="display:block;margin-bottom:8px">
+            <p class="eyebrow">GUEST SUPPORT</p>
+            <h2>来现场，只管把想法造出来。</h2>
+          </div>
+          <div class="support-list">
+            <div class="support-item">
+              <b>创作支持</b>
+              <p>创作环节统一使用豆包工作，我们会为大家申请会员，现场有产品与创作支持。</p>
+            </div>
+            <div class="support-item">
+              <b>内容支持</b>
+              <p>到场参加，并在当天或次日发布图文或视频，可获得流量支持。发布抖音，可获得 2000 元 DOU+ 支持。</p>
+            </div>
+            <div class="support-item">
+              <b>现场补给</b>
+              <p>提供麦当劳餐食、伴手礼、展示奖品与现场供电支持，具体以工作人员指引为准。</p>
+            </div>
+          </div>
+        </div>
+
+        <figure class="gift-figure reveal" data-delay="1">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XjnRbOpm8olOsGxg7BucxrdWnrh" alt="活动伴手礼与奖品图示" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="notice-strip reveal">
+          <p><b>到场提示：</b>建议提前登录豆包工作并带好充电器；WiFi、停车、餐食与供电安排以现场指引为准。完整规则可查看参会指南。</p>
+          <a class="btn btn-dark" href="https://bytedance.larkoffice.com/docx/WdNLdl5S1oFCqkxG0BzcKbyMntd" target="_blank" rel="noreferrer">完整指南</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="final" id="guide">
+      <video class="final-bg" muted loop playsinline preload="metadata" poster="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/EgPqbS5QgozRBcxvK9fcBVCznvf" aria-hidden="true">
+        <source src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Mc8RbpzD4ov3dUxN9LscFdaTndb" type="video/mp4">
+      </video>
+      <div class="final-shade" aria-hidden="true"></div>
+      <div class="container final-grid">
+        <div class="final-content reveal">
+          <p class="eyebrow">SEE YOU AT McDONALD'S</p>
+          <h2>12.28，<br>麦当劳见。</h2>
+          <p>放开吃，随便造。带上电脑和一个还没做完的想法，我们现场见。</p>
+          <div class="final-actions">
+            <a class="btn btn-primary" href="https://bytedance.larkoffice.com/docx/WdNLdl5S1oFCqkxG0BzcKbyMntd" target="_blank" rel="noreferrer">查看完整指南</a>
+            <a class="btn btn-ghost" href="https://www.amap.com/search?query=%E9%BA%A6%E5%BD%93%E5%8A%B3%EF%BC%88%E6%B5%A6%E4%B8%9C%E5%8D%97%E8%B7%AF%E6%96%B0%E6%A2%85%E5%B9%BF%E5%9C%BA%E9%A4%90%E5%8E%85%EF%BC%89&city=310100" target="_blank" rel="noreferrer">导航到店</a>
+          </div>
+          <div class="hashtag">#给自己加个鸡腿</div>
+        </div>
+      </div>
+    </section>
+
+    <p class="footnote">议程、餐食、网络与供电安排如有微调，以现场工作人员通知为准。</p>
+  </main>
+
+  <script>
+    (() => {
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      const intro = document.getElementById('ticketIntro');
+      const ticket = document.getElementById('ticket');
+      const tearBtn = document.getElementById('tearBtn');
+
+      function enterSite() {
+        if (!intro || intro.classList.contains('leaving')) return;
+        document.body.classList.add('entered');
+        ticket.classList.add('tearing');
+        intro.classList.add('leaving');
+        const enteringVideo = document.querySelector('.hero-media video');
+        if (enteringVideo) enteringVideo.play().catch(() => {});
+        window.setTimeout(() => {
+          document.body.classList.remove('intro-open');
+          intro.remove();
+          window.scrollTo(0, 0);
+        }, reduceMotion ? 80 : 470);
+      }
+      tearBtn.addEventListener('click', enterSite);
+
+      document.querySelectorAll('.btn, .tear-btn').forEach(btn => {
+        btn.addEventListener('pointerdown', event => {
+          if (reduceMotion) return;
+          const rect = btn.getBoundingClientRect();
+          const size = Math.max(rect.width, rect.height);
+          const ripple = document.createElement('span');
+          ripple.className = 'ripple';
+          ripple.style.width = ripple.style.height = `${size}px`;
+          ripple.style.left = `${event.clientX - rect.left}px`;
+          ripple.style.top = `${event.clientY - rect.top}px`;
+          btn.appendChild(ripple);
+          window.setTimeout(() => ripple.remove(), 700);
+        });
+      });
+
+      const finalVideo = document.querySelector('.final-bg');
+      if (finalVideo && 'IntersectionObserver' in window) {
+        const videoIO = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              finalVideo.play().catch(() => {});
+            } else {
+              finalVideo.pause();
+            }
+          });
+        }, { threshold: .08 });
+        videoIO.observe(finalVideo);
+      }
+
+      if (!reduceMotion) {
+        const swipeLayer = document.createElement('div');
+        swipeLayer.className = 'swipe-layer';
+        document.body.appendChild(swipeLayer);
+        let activeSparks = 0;
+        let lastTime = 0;
+        let lastX = 0;
+        let lastY = 0;
+
+        function emitSwipeSpark(x, y, count = 2) {
+          if (activeSparks > 72) return;
+          for (let i = 0; i < count; i += 1) {
+            const spark = document.createElement('i');
+            const isStar = Math.random() > .72;
+            spark.className = isStar ? 'swipe-spark star' : 'swipe-spark';
+            const angle = Math.random() * Math.PI * 2;
+            const distance = 14 + Math.random() * 30;
+            spark.style.left = `${x + (Math.random() - .5) * 10}px`;
+            spark.style.top = `${y + (Math.random() - .5) * 10}px`;
+            spark.style.setProperty('--dx', `${Math.cos(angle) * distance}px`);
+            spark.style.setProperty('--dy', `${Math.sin(angle) * distance - 12}px`);
+            spark.style.setProperty('--size', `${3 + Math.random() * 4}px`);
+            swipeLayer.appendChild(spark);
+            activeSparks += 1;
+            window.setTimeout(() => {
+              spark.remove();
+              activeSparks = Math.max(0, activeSparks - 1);
+            }, 650);
+          }
+        }
+
+        document.addEventListener('pointerdown', event => {
+          if (event.target.closest && event.target.closest('.btn, .tear-btn')) return;
+          emitSwipeSpark(event.clientX, event.clientY, 7);
+        }, { passive: true });
+
+        document.addEventListener('touchmove', event => {
+          const touch = event.touches[0];
+          if (!touch) return;
+          const now = performance.now();
+          const distance = Math.hypot(touch.clientX - lastX, touch.clientY - lastY);
+          if (now - lastTime < 34 || distance < 13) return;
+          lastTime = now;
+          lastX = touch.clientX;
+          lastY = touch.clientY;
+          emitSwipeSpark(touch.clientX, touch.clientY, 2);
+        }, { passive: true });
+
+        document.addEventListener('pointermove', event => {
+          if (event.pointerType === 'touch' || event.buttons === 0) return;
+          const now = performance.now();
+          const distance = Math.hypot(event.clientX - lastX, event.clientY - lastY);
+          if (now - lastTime < 42 || distance < 18) return;
+          lastTime = now;
+          lastX = event.clientX;
+          lastY = event.clientY;
+          emitSwipeSpark(event.clientX, event.clientY, 2);
+        }, { passive: true });
+      }
+
+      const hero = document.querySelector('.hero');
+      const heroVideo = document.querySelector('.hero-media video');
+      if (hero && finePointer && !reduceMotion) {
+        hero.addEventListener('pointermove', event => {
+          const rect = hero.getBoundingClientRect();
+          const x = (event.clientX - rect.left) / rect.width;
+          const y = (event.clientY - rect.top) / rect.height;
+          hero.style.setProperty('--mx', `${x * 100}%`);
+          hero.style.setProperty('--my', `${y * 100}%`);
+          if (heroVideo) {
+            heroVideo.style.transform = `perspective(900px) rotateY(${(x - .5) * 5}deg) rotateX(${(.5 - y) * 4}deg) scale(1.012)`;
+          }
+        });
+        hero.addEventListener('pointerleave', () => {
+          hero.style.setProperty('--mx', '80%');
+          hero.style.setProperty('--my', '18%');
+          if (heroVideo) heroVideo.style.transform = '';
+        });
+      }
+
+      const revealEls = document.querySelectorAll('.reveal');
+      if (reduceMotion || !('IntersectionObserver' in window)) {
+        revealEls.forEach(el => el.classList.add('in'));
+      } else {
+        const io = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: .12 });
+        revealEls.forEach(el => io.observe(el));
+      }
+
+      const staggerGroups = [
+        ...document.querySelectorAll('.agenda-list'),
+        ...document.querySelectorAll('.support-list')
+      ];
+      const staggerEls = [];
+      staggerGroups.forEach(group => {
+        group.querySelectorAll('.agenda-row, .support-item').forEach((el, index) => {
+          el.classList.add('stagger-item');
+          el.style.animationDelay = `${Math.min(index * 70, 360)}ms`;
+          staggerEls.push(el);
+        });
+      });
+      document.querySelectorAll('.notice-strip').forEach(el => {
+        el.classList.add('stagger-item');
+        staggerEls.push(el);
+      });
+
+      if (reduceMotion || !('IntersectionObserver' in window)) {
+        staggerEls.forEach(el => el.classList.add('in'));
+      } else {
+        const staggerIO = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in');
+              staggerIO.unobserve(entry.target);
+            }
+          });
+        }, { threshold: .16 });
+        staggerEls.forEach(el => staggerIO.observe(el));
+      }
+
+      if (!reduceMotion) {
+        const ambient = document.querySelector('.hero .ambient');
+        if (ambient) {
+          for (let i = 0; i < 20; i += 1) {
+            const spark = document.createElement('i');
+            spark.className = 'hero-spark';
+            spark.style.setProperty('--x', `${8 + Math.random() * 84}%`);
+            spark.style.setProperty('--y', `${18 + Math.random() * 78}%`);
+            spark.style.setProperty('--dx', `${-34 + Math.random() * 68}px`);
+            spark.style.setProperty('--size', `${2.5 + Math.random() * 4}px`);
+            spark.style.setProperty('--duration', `${5.2 + Math.random() * 4.8}s`);
+            spark.style.setProperty('--delay', `${-Math.random() * 8}s`);
+            ambient.appendChild(spark);
+          }
+        }
+      }
+
+      if (finePointer && !reduceMotion) {
+        document.querySelectorAll('.gift-figure').forEach(figure => {
+          const img = figure.querySelector('img');
+          if (!img) return;
+          figure.addEventListener('pointermove', event => {
+            const rect = figure.getBoundingClientRect();
+            const x = (event.clientX - rect.left) / rect.width - .5;
+            const y = (event.clientY - rect.top) / rect.height - .5;
+            img.style.transform = `perspective(800px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) scale(1.025)`;
+          });
+          figure.addEventListener('pointerleave', () => {
+            img.style.transform = '';
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
