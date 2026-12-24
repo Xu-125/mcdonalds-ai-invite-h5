@@ -925,6 +925,69 @@
       .support-item:hover, .notice-strip:hover { transform: none; }
       .final.in-view .final-content > * { animation: none !important; }
     }
+
+    /* ===== 版面浮动入场加强 ===== */
+    @media (prefers-reduced-motion: no-preference) {
+      body.motion-live .float-reveal {
+        opacity: 0 !important;
+        translate: 0 34px;
+        scale: .982;
+        filter: blur(3px);
+        transition:
+          opacity .52s ease,
+          translate .72s cubic-bezier(.2,.86,.22,1),
+          scale .72s cubic-bezier(.2,.86,.22,1),
+          filter .52s ease;
+        transition-delay: var(--rise-delay, 0ms);
+        will-change: opacity, translate, scale, filter;
+      }
+      body.motion-live .float-reveal.from-left { translate: -34px 8px; }
+      body.motion-live .float-reveal.from-right { translate: 34px 8px; }
+      body.motion-live .float-reveal.is-shown {
+        opacity: 1 !important;
+        translate: 0 0;
+        scale: 1;
+        filter: blur(0);
+      }
+      body.motion-live .agenda-row.float-reveal.is-shown:active { scale: .992; }
+      .section-head.is-shown h2 {
+        background-size: 180% 100%;
+        animation: headingSheen 5.5s ease-in-out .4s infinite alternate;
+      }
+      @keyframes headingSheen {
+        0% { background-position: 0% 50%; }
+        100% { background-position: 100% 50%; }
+      }
+      .agenda-row.is-key {
+        animation: keyCardGlow 3.4s ease-in-out infinite;
+      }
+      @keyframes keyCardGlow {
+        0%, 100% { box-shadow: 0 10px 28px rgba(200,16,46,.06); }
+        50% { box-shadow: 0 18px 44px rgba(200,16,46,.14), 0 0 24px rgba(240,195,109,.16); }
+      }
+      .hero-actions .btn, .final-actions .btn {
+        animation: ctaFloat 3.8s ease-in-out infinite;
+      }
+      .hero-actions .btn + .btn, .final-actions .btn + .btn { animation-delay: .45s; }
+      @keyframes ctaFloat {
+        0%, 100% { translate: 0 0; }
+        50% { translate: 0 -4px; }
+      }
+      .hashtag { animation: hashtagFloat 3.2s ease-in-out infinite; }
+      @keyframes hashtagFloat {
+        0%, 100% { translate: 0 0; scale: 1; }
+        50% { translate: 0 -5px; scale: 1.025; }
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      body.motion-live .float-reveal {
+        opacity: 1 !important;
+        translate: none !important;
+        scale: 1 !important;
+        filter: none !important;
+      }
+      .agenda-row.is-key, .hero-actions .btn, .final-actions .btn, .hashtag { animation: none !important; }
+    }
   </style>
 </head>
 <body class="intro-open">
@@ -1370,6 +1433,72 @@
             img.style.transform = '';
           });
         });
+      }
+
+      let floatRevealStarted = false;
+      function initFloatReveal() {
+        if (floatRevealStarted || reduceMotion) return;
+        floatRevealStarted = true;
+        document.body.classList.add('motion-live');
+
+        const groups = [
+          { selector: '.hero-copy > *', step: 65, direction: '' },
+          { selector: '.section-head', step: 0, direction: '' },
+          { selector: '.agenda-row', step: 48, direction: 'from-left' },
+          { selector: '.support-item', step: 70, direction: 'from-right' },
+          { selector: '.notice-strip', step: 0, direction: '' },
+          { selector: '.footnote', step: 0, direction: '' }
+        ];
+        const targets = [];
+        groups.forEach(group => {
+          document.querySelectorAll(group.selector).forEach((el, index) => {
+            el.classList.add('float-reveal');
+            if (group.direction) el.classList.add(group.direction);
+            if (group.step) el.style.setProperty('--rise-delay', `${Math.min(index * group.step, 300)}ms`);
+            targets.push(el);
+          });
+        });
+
+        if (!('IntersectionObserver' in window)) {
+          targets.forEach(el => el.classList.add('is-shown'));
+          return;
+        }
+
+        const revealIO = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-shown');
+              revealIO.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0, rootMargin: '170px 0px -6% 0px' });
+        targets.forEach(el => revealIO.observe(el));
+
+        window.setTimeout(() => {
+          targets.forEach(el => el.classList.add('is-shown'));
+        }, 2200);
+      }
+
+      tearBtn.addEventListener('click', () => {
+        window.setTimeout(initFloatReveal, 70);
+      }, { once: true });
+
+      if (!reduceMotion) {
+        let parallaxTicking = false;
+        const heroCopy = document.querySelector('.hero-copy');
+        const heroMedia = document.querySelector('.hero-media');
+        window.addEventListener('scroll', () => {
+          if (parallaxTicking) return;
+          parallaxTicking = true;
+          requestAnimationFrame(() => {
+            const y = window.scrollY;
+            if (y < window.innerHeight * 1.15) {
+              if (heroCopy) heroCopy.style.transform = `translate3d(0, ${y * .075}px, 0)`;
+              if (heroMedia) heroMedia.style.transform = `translate3d(0, ${y * .045}px, 0)`;
+            }
+            parallaxTicking = false;
+          });
+        }, { passive: true });
       }
     })();
   </script>
