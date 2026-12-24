@@ -988,6 +988,129 @@
       }
       .agenda-row.is-key, .hero-actions .btn, .final-actions .btn, .hashtag { animation: none !important; }
     }
+
+    /* ===== V3 撕票与逐级浮入 ===== */
+    .tear-crumb {
+      position: fixed;
+      z-index: 120;
+      width: var(--w, 7px);
+      height: var(--h, 5px);
+      border-radius: 2px;
+      pointer-events: none;
+      background: linear-gradient(135deg, #ffe3a0, #d89a38);
+      box-shadow: 0 0 10px rgba(255, 211, 126, .72);
+    }
+    .tear-flash {
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      top: 50%;
+      z-index: 5;
+      height: 2px;
+      pointer-events: none;
+      opacity: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,244,205,.95), transparent);
+      filter: blur(.4px);
+    }
+    .ticket.tearing.tear-v3 { overflow: visible; }
+    .ticket.tearing.tear-v3 .ticket-top,
+    .ticket.tearing.tear-v3 .ticket-bottom { border-radius: 0; }
+    .ticket-intro.intro-v3-leave {
+      animation: none !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+      pointer-events: none;
+      background: transparent !important;
+      transition: background .34s ease;
+    }
+    .ticket.tearing.tear-v3 .ticket-seam { opacity: 0; transition: opacity .12s ease; }
+    .ticket.tearing.tear-v3 .tear-flash { animation: tearFlash .42s ease-out forwards; }
+    .ticket.tearing.tear-v3 .ticket-top {
+      clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), 95.8% 100%, 91.6% calc(100% - 7px), 87.4% 100%, 83.2% calc(100% - 9px), 79% 100%, 74.8% calc(100% - 6px), 70.6% 100%, 66.4% calc(100% - 8px), 62.2% 100%, 58% calc(100% - 7px), 53.8% 100%, 49.6% calc(100% - 9px), 45.4% 100%, 41.2% calc(100% - 6px), 37% 100%, 32.8% calc(100% - 8px), 28.6% 100%, 24.4% calc(100% - 7px), 20.2% 100%, 16% calc(100% - 9px), 11.8% 100%, 7.6% calc(100% - 6px), 3.8% 100%, 0 calc(100% - 8px));
+      animation: v3TearTop .86s cubic-bezier(.68,-.08,.24,1) forwards !important;
+      filter: drop-shadow(0 18px 24px rgba(0,0,0,.34));
+    }
+    .ticket.tearing.tear-v3 .ticket-bottom {
+      clip-path: polygon(0 9px, 3.8% 1px, 7.6% 8px, 11.8% 0, 16% 9px, 20.2% 1px, 24.4% 8px, 28.6% 0, 32.8% 9px, 37% 1px, 41.2% 8px, 45.4% 0, 49.6% 9px, 53.8% 1px, 58% 8px, 62.2% 0, 66.4% 9px, 70.6% 1px, 74.8% 8px, 79% 0, 83.2% 9px, 87.4% 1px, 91.6% 8px, 95.8% 0, 100% 7px, 100% 100%, 0 100%);
+      animation: v3TearBottom .86s cubic-bezier(.68,-.08,.24,1) forwards !important;
+      filter: drop-shadow(0 22px 28px rgba(0,0,0,.38));
+    }
+    @keyframes tearFlash {
+      0% { opacity: 0; transform: scaleX(.2); }
+      28% { opacity: 1; transform: scaleX(1); }
+      100% { opacity: 0; transform: scaleX(1.12); }
+    }
+    @keyframes v3TearTop {
+      0% { transform: translate3d(0,0,0) rotate(0); }
+      16% { transform: translate3d(-5px,5px,0) rotate(-.8deg); }
+      34% { transform: translate3d(7px,-13px,0) rotate(1.1deg); }
+      100% { transform: translate3d(-24px,-112%,0) rotate(-5.5deg); opacity: .98; }
+    }
+    @keyframes v3TearBottom {
+      0% { transform: translate3d(0,0,0) rotate(0); }
+      16% { transform: translate3d(5px,-4px,0) rotate(.7deg); }
+      34% { transform: translate3d(-7px,12px,0) rotate(-1deg); }
+      100% { transform: translate3d(26px,112%,0) rotate(4.2deg); opacity: .98; }
+    }
+
+    body.hero-staged .v3-hero {
+      opacity: 0 !important;
+      transform: translate3d(0,48px,0) scale(.972) !important;
+      filter: blur(5px);
+    }
+    body.hero-play .v3-hero {
+      opacity: 1 !important;
+      transform: translate3d(0,0,0) scale(1) !important;
+      filter: blur(0);
+      transition:
+        opacity .58s ease var(--d,0ms),
+        transform .82s cubic-bezier(.18,.9,.22,1) var(--d,0ms),
+        filter .58s ease var(--d,0ms);
+    }
+    body.hero-play .v3-idle {
+      animation: v3IdleFloat var(--fd,5.4s) ease-in-out infinite;
+      animation-delay: var(--fdel,0s);
+    }
+    @keyframes v3IdleFloat {
+      0%, 100% { translate: 0 0; }
+      50% { translate: 0 -8px; }
+    }
+
+    body.v3-scroll-on .v3-rise {
+      opacity: 0 !important;
+      transform: translate3d(var(--x,0),38px,0) scale(.985) !important;
+      transition:
+        opacity .52s ease var(--rd,0ms),
+        transform .72s cubic-bezier(.18,.9,.22,1) var(--rd,0ms);
+      will-change: opacity, transform;
+    }
+    body.v3-scroll-on .v3-rise.v3-in {
+      opacity: 1 !important;
+      transform: translate3d(0,0,0) scale(1) !important;
+    }
+    body.v3-scroll-on .support-item.v3-in,
+    body.v3-scroll-on .gift-figure.v3-in,
+    body.v3-scroll-on .notice-strip.v3-in {
+      animation: v3CardDrift 6.6s ease-in-out infinite;
+    }
+    body.v3-scroll-on .support-item:nth-child(2).v3-in { animation-delay: -.9s; }
+    body.v3-scroll-on .support-item:nth-child(3).v3-in { animation-delay: -1.8s; }
+    @keyframes v3CardDrift {
+      0%, 100% { translate: 0 0; }
+      50% { translate: 0 -4px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      body.hero-staged .v3-hero,
+      body.hero-play .v3-hero,
+      body.v3-scroll-on .v3-rise {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+        transition: none !important;
+      }
+      .v3-idle, .ticket.tearing.tear-v3 .ticket-top, .ticket.tearing.tear-v3 .ticket-bottom,
+      body.v3-scroll-on .support-item.v3-in, body.v3-scroll-on .gift-figure.v3-in, body.v3-scroll-on .notice-strip.v3-in { animation: none !important; }
+    }
   </style>
 </head>
 <body class="intro-open">
@@ -1170,13 +1293,14 @@
         document.body.classList.add('entered');
         ticket.classList.add('tearing');
         intro.classList.add('leaving');
+        window.dispatchEvent(new CustomEvent('v3:tear-start'));
         const enteringVideo = document.querySelector('.hero-media video');
         if (enteringVideo) enteringVideo.play().catch(() => {});
         window.setTimeout(() => {
           document.body.classList.remove('intro-open');
           intro.remove();
           window.scrollTo(0, 0);
-        }, reduceMotion ? 80 : 470);
+        }, reduceMotion ? 80 : 920);
       }
       tearBtn.addEventListener('click', enterSite);
 
@@ -1499,6 +1623,125 @@
             parallaxTicking = false;
           });
         }, { passive: true });
+      }
+    })();
+  </script>
+
+  <script>
+    (() => {
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const ticket = document.getElementById('ticket');
+      const tearBtn = document.getElementById('tearBtn');
+      const intro = document.getElementById('ticketIntro');
+
+      if (!reduceMotion && ticket && tearBtn) {
+        const heroSelectors = [
+          '.hero-media',
+          '.hero-copy .eyebrow',
+          '.hero-title-art',
+          '.hero-sub',
+          '.hero-meta',
+          '.hero-actions',
+          '.member-note'
+        ];
+        const heroEls = heroSelectors
+          .map(selector => document.querySelector(selector))
+          .filter(Boolean);
+
+        heroEls.forEach((el, index) => {
+          el.classList.add('v3-hero');
+          el.style.setProperty('--d', `${120 + index * 85}ms`);
+          el.style.setProperty('--fd', `${4.8 + (index % 3) * .7}s`);
+          el.style.setProperty('--fdel', `${-index * .32}s`);
+        });
+        document.body.classList.add('hero-staged');
+
+        function spawnTearCrumbs() {
+          const top = ticket.querySelector('.ticket-top');
+          if (!top) return;
+          const rect = top.getBoundingClientRect();
+          for (let i = 0; i < 22; i += 1) {
+            const crumb = document.createElement('i');
+            crumb.className = 'tear-crumb';
+            const sizeW = 4 + Math.random() * 7;
+            const sizeH = 3 + Math.random() * 5;
+            crumb.style.setProperty('--w', `${sizeW}px`);
+            crumb.style.setProperty('--h', `${sizeH}px`);
+            crumb.style.left = `${rect.left + Math.random() * rect.width}px`;
+            crumb.style.top = `${rect.bottom - 4 + Math.random() * 10}px`;
+            document.body.appendChild(crumb);
+            const dx = -70 + Math.random() * 140;
+            const dy = -30 + Math.random() * 110;
+            const rotate = -220 + Math.random() * 440;
+            const animation = crumb.animate([
+              { transform: 'translate3d(0,0,0) rotate(0deg)', opacity: 1 },
+              { transform: `translate3d(${dx}px,${dy}px,0) rotate(${rotate}deg)`, opacity: 0 }
+            ], {
+              duration: 620 + Math.random() * 420,
+              easing: 'cubic-bezier(.18,.8,.24,1)',
+              fill: 'forwards'
+            });
+            animation.onfinish = () => crumb.remove();
+          }
+        }
+
+        window.addEventListener('v3:tear-start', () => {
+          ticket.classList.add('tear-v3');
+          if (intro) intro.classList.add('intro-v3-leave');
+          let flash = ticket.querySelector('.tear-flash');
+          if (!flash) {
+            flash = document.createElement('i');
+            flash.className = 'tear-flash';
+            ticket.appendChild(flash);
+          }
+          spawnTearCrumbs();
+          window.setTimeout(() => {
+            document.body.classList.remove('hero-staged');
+            document.body.classList.add('hero-play');
+          }, 280);
+          window.setTimeout(() => {
+            heroEls.forEach(el => el.classList.add('v3-idle'));
+          }, 1450);
+        }, { once: true });
+      }
+
+      if (!reduceMotion && 'IntersectionObserver' in window) {
+        let scrollStarted = false;
+        const initScrollMotion = () => {
+          if (scrollStarted) return;
+          scrollStarted = true;
+          document.body.classList.add('v3-scroll-on');
+          const groups = [
+            { selector: '.section-head', step: 0, x: 0 },
+            { selector: '.agenda-row', step: 46, x: -34 },
+            { selector: '.support-item', step: 64, x: 34 },
+            { selector: '.gift-figure', step: 0, x: 28 },
+            { selector: '.notice-strip', step: 0, x: 0 },
+            { selector: '.final-content > *', step: 70, x: 0 }
+          ];
+          const targets = [];
+          groups.forEach(group => {
+            document.querySelectorAll(group.selector).forEach((el, index) => {
+              el.classList.add('v3-rise');
+              el.style.setProperty('--x', `${group.x}px`);
+              el.style.setProperty('--rd', `${Math.min(index * group.step, 280)}ms`);
+              targets.push(el);
+            });
+          });
+          const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('v3-in');
+                observer.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0, rootMargin: '150px 0px -4% 0px' });
+          targets.forEach(el => observer.observe(el));
+          window.setTimeout(() => targets.forEach(el => el.classList.add('v3-in')), 4200);
+        };
+        window.addEventListener('v3:tear-start', () => {
+          window.setTimeout(initScrollMotion, 420);
+        }, { once: true });
       }
     })();
   </script>
